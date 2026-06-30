@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ekta Shurtopurno Proshno! ❤️</title>
+    <!-- কনফেটি ইফেক্টের জন্য স্ক্রিপ্ট লাইব্রেরি -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #ffe6e6, #ffb3c1);
+            font-family: 'Arial', sans-serif;
+            text-align: center;
+            overflow: hidden;
+            position: relative;
+        }
+        /* ভাসমান হার্টের অ্যানিমেশন */
+        .heart-particle {
+            position: absolute;
+            color: rgba(255, 77, 109, 0.4);
+            font-size: 20px;
+            animation: floatUp 6s linear infinite;
+            bottom: -20px;
+            z-index: 0;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-105vh) rotate(360deg); opacity: 0; }
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px 30px;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(255, 77, 109, 0.2);
+            max-width: 400px;
+            width: 90%;
+            box-sizing: border-box;
+            backdrop-filter: blur(5px);
+            z-index: 1;
+        }
+        h1 {
+            color: #ff4d6d;
+            font-size: 24px;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+        /* টেক্সট ইমোজি অ্যানিমেশন কন্টেইনার (লিঙ্ক ছাড়াই কাজ করবে) */
+        .emoji-container {
+            font-size: 80px;
+            margin-bottom: 20px;
+            display: inline-block;
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 25px;
+            height: 50px;
+        }
+        button {
+            padding: 12px 30px;
+            font-size: 18px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s ease, background-color 0.2s ease;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        #yesBtn {
+            background: linear-gradient(45deg, #ff4d6d, #ff758f);
+            color: white;
+        }
+        #yesBtn:hover {
+            transform: scale(1.1) translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 77, 109, 0.4);
+        }
+        #noBtn {
+            background-color: #7b2cbf;
+            color: white;
+            transition: all 0.1s ease-out;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- রিলায়েবল রোমান্টিক ব্যাকগ্রাউন্ড টিউন -->
+    <audio id="bgMusic" loop>
+        <source src="https://assets.mixkit.co/music/preview/mixkit-beautiful-dream-493.mp3" type="audio/mp3">
+    </audio>
+
+    <div class="container">
+        <!-- কোনো ইমেজ বা বাইরের লিঙ্ক ছাড়া পিওর টেক্সট ইমোজি -->
+        <div class="emoji-container" id="statusEmoji">🥺</div>
+        
+        <h1 id="question">"শোভা, সারাজীবন তোমার হাতটা ধরে চলার সুযোগটা কি আমাকে দেবে?"🥺❤️</h1>
+
+        <div class="btn-container">
+            <button id="yesBtn" onclick="celebrate()">হ্যা!</button>
+            <button id="noBtn" onmouseover="moveButton()" onclick="moveButton()" ontouchstart="moveButton()">না!</button>
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const question = document.getElementById('question');
+        const emoji = document.getElementById('statusEmoji');
+        const music = document.getElementById('bgMusic');
+
+        function createHearts() {
+            const heartSymbols = ['❤️', '💖', '✨', '🌸', '💕'];
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'heart-particle';
+                    heart.innerText = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+                    heart.style.left = Math.random() * 100 + 'vw';
+                    heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+                    heart.style.fontSize = (Math.random() * 15 + 15) + 'px';
+                    document.body.appendChild(heart);
+                }, i * 300);
+            }
+        }
+        createHearts();
+
+        function moveButton() {
+            const btnWidth = noBtn.offsetWidth;
+            const btnHeight = noBtn.offsetHeight;
+
+            const maxX = window.innerWidth - btnWidth - 20;
+            const maxY = window.innerHeight - btnHeight - 20;
+
+            const x = Math.max(20, Math.floor(Math.random() * maxX));
+            const y = Math.max(20, Math.floor(Math.random() * maxY));
+            
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+
+            if (music.paused) {
+                music.play().catch(() => {});
+            }
+        }
+
+        function celebrate() {
+            question.innerHTML = "ইয়েস!! ধন্যবাদ, আমার জীবনের সবচেয়ে সুন্দর মানুষটা হওয়ার জন্য। 💖😘";
+            emoji.innerHTML = "🥰"; /* রিয়েল-টাইম ইমোজি চেঞ্জ */
+            noBtn.style.display = 'none'; 
+            yesBtn.style.transform = "scale(1.3)";
+            yesBtn.disabled = true;
+
+            if (music.paused) {
+                music.play().catch(() => {});
+            }
+
+            var duration = 5 * 1000;
+            var end = Date.now() + duration;
+
+            (function frame() {
+                confetti({
+                    particleCount: 4,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 },
+                    colors: ['#ff4d6d', '#ff758f', '#ffb3c1']
+                });
+                confetti({
+                    particleCount: 4,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 },
+                    colors: ['#ff4d6d', '#ff758f', '#ffb3c1']
+                });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+        }
+    </script>
+
+</body>
+</html>
